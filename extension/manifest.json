@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"PhishShield Link Check","version":"0.1.0","description":"A privacy-first helper that explains common suspicious-link warning signs.","permissions":["activeTab"],"action":{"default_title":"Check this page","default_popup":"popup.html"}}

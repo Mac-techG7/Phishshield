@@ -1,0 +1,2 @@
+import {NextRequest,NextResponse} from "next/server";import {inspectUrl} from "@/lib/check-url";
+export async function POST(req:NextRequest){try{const body=await req.json();if(typeof body.url!=="string"||body.url.length>2048)return NextResponse.json({error:"Provide a web address under 2048 characters."},{status:400});return NextResponse.json(inspectUrl(body.url));}catch{return NextResponse.json({error:"Unable to read request."},{status:400})}}
