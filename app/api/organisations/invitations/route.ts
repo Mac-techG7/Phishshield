@@ -26,7 +26,7 @@ export async function POST(request: NextRequest) {
   const email = body.email?.trim().toLowerCase();
   const name = body.name?.trim() || "";
   const role = body.role || "learner";
-  if (!organisationId || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!organisationId || !email || email.length > 254 || name.length > 100 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
     return NextResponse.json({ error: "Provide an organisation and a valid email address." }, { status: 400 });
   }
   if (!["admin", "trainer", "learner"].includes(role)) {
