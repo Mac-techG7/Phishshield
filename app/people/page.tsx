@@ -136,6 +136,7 @@ export default function PeoplePage() {
 
     if (rows.length > 51) { setNotice("Import up to 50 employees per CSV file. Split larger lists into smaller files."); setCsvBusy(false); return; }
     let sent = 0;
+    let emailsSent = 0;
     const failures: string[] = [];
     const links: string[] = [];
     for (const row of rows.slice(1)) {
@@ -149,12 +150,12 @@ export default function PeoplePage() {
         body: JSON.stringify({ organisationId, email: address, name, role }),
       });
       const result = await response.json();
-      if (response.ok) { sent += 1; if (result.invitationUrl) links.push(result.invitationUrl); }
+      if (response.ok) { sent += 1; if (result.emailSent) emailsSent += 1; if (result.invitationUrl) links.push(result.invitationUrl); }
       else failures.push(`${address}: ${result.error || "failed"}`);
     }
     setCsvBusy(false);
     setBulkLinks(links);
-    setNotice(`Created ${sent} invitation(s). ${failures.length ? `${failures.length} row(s) need attention: ${failures.slice(0, 3).join("; ")}` : "No row errors."}`);
+    setNotice(`Created ${sent} invitation(s); ${emailsSent} email(s) sent. ${Math.max(0, links.length - emailsSent)} invitation link(s) may need to be shared manually. ${failures.length ? `${failures.length} row(s) need attention: ${failures.slice(0, 3).join("; ")}` : "No row errors."}`);
     await loadWorkspace(organisationId);
   }
 
