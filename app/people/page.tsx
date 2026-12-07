@@ -46,6 +46,7 @@ export default function PeoplePage() {
   const [inviteName, setInviteName] = useState("");
   const [inviteRole, setInviteRole] = useState("learner");
   const [latestLink, setLatestLink] = useState("");
+  const [bulkLinks, setBulkLinks] = useState<string[]>([]);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -133,8 +134,10 @@ export default function PeoplePage() {
     const roleIndex = headers.indexOf("role");
     if (emailIndex < 0) { setNotice("CSV header must include an email column. Optional columns: name and role."); setCsvBusy(false); return; }
 
+    if (rows.length > 51) { setNotice("Import up to 50 employees per CSV file. Split larger lists into smaller files."); setCsvBusy(false); return; }
     let sent = 0;
     const failures: string[] = [];
+    const links: string[] = [];
     for (const row of rows.slice(1)) {
       const address = (row[emailIndex] || "").trim().toLowerCase();
       if (!address) continue;
@@ -146,10 +149,11 @@ export default function PeoplePage() {
         body: JSON.stringify({ organisationId, email: address, name, role }),
       });
       const result = await response.json();
-      if (response.ok) sent += 1;
+      if (response.ok) { sent += 1; if (result.invitationUrl) links.push(result.invitationUrl); }
       else failures.push(`${address}: ${result.error || "failed"}`);
     }
     setCsvBusy(false);
+    setBulkLinks(links);
     setNotice(`Created ${sent} invitation(s). ${failures.length ? `${failures.length} row(s) need attention: ${failures.slice(0, 3).join("; ")}` : "No row errors."}`);
     await loadWorkspace(organisationId);
   }
@@ -215,6 +219,7 @@ export default function PeoplePage() {
               <p className="muted">Each row is checked against your role permissions and the organisation's invitation limits.</p>
             </section>
           </div>
+          {bulkLinks.length > 0 && <section className="card"><h2>Bulk invitation links</h2><p className="muted">These links are for the matching email addresses only. Share each link with its intended employee through an approved channel.</p><textarea className="field" rows={Math.min(10, bulkLinks.length)} readOnly value={bulkLinks.join("\\n")} /><button className="btn alt" onClick={() => { void navigator.clipboard.writeText(bulkLinks.join("\\n")); setNotice("Bulk invitation links copied."); }}>Copy all invitation links</button></section>}
           {latestLink && <section className="card"><h2>Latest invitation link</h2><p className="muted">Share this link only with the employee whose email address you invited.</p><input className="field" readOnly value={latestLink} /><button className="btn alt" onClick={() => { void navigator.clipboard.writeText(latestLink); setNotice("Invitation link copied."); }}>Copy invitation link</button></section>}
           {notice && <div className="notice" role="status">{notice}</div>}
           <section className="card">
