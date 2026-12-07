@@ -152,7 +152,7 @@ begin
   if current_user_id is null then
     raise exception 'You must be signed in to invite people.';
   end if;
-  if normalized_email !~* '^[A-Z0-9._%+\\-]+@[A-Z0-9.\\-]+\\.[A-Z]{2,}$' then
+  if normalized_email !~ '^[a-z0-9._%+-]+@[a-z0-9.-]+[.][a-z]{2,}$' then
     raise exception 'Enter a valid email address.';
   end if;
   if invite_role not in ('admin', 'trainer', 'learner') then
@@ -280,7 +280,7 @@ begin
   from public.memberships
   where organisation_id = target_org and user_id = current_user_id;
 
-  if current_role not in ('owner', 'admin', 'trainer') then
+  if current_role is null or current_role not in ('owner', 'admin', 'trainer') then
     raise exception 'You do not have permission to view invitations.';
   end if;
 
@@ -322,7 +322,7 @@ begin
   from public.memberships
   where organisation_id = invitation_org and user_id = current_user_id;
 
-  if current_role not in ('owner', 'admin') then
+  if current_role is null or current_role not in ('owner', 'admin') then
     raise exception 'Only organisation owners and admins can revoke invitations.';
   end if;
 
