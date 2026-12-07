@@ -9,11 +9,13 @@ export default function JoinOrganisationPage() {
   const router = useRouter();
   const [message, setMessage] = useState("Checking your invitation...");
   const [needsSignIn, setNeedsSignIn] = useState(false);
+  const [token, setToken] = useState("");
 
   useEffect(() => {
     let active = true;
     async function accept() {
       const token = new URLSearchParams(window.location.search).get("token");
+      if (active) setToken(token || "");
       if (!token) { if (active) setMessage("This invitation link is missing its token."); return; }
       const supabase = createClient();
       if (!supabase) { if (active) setMessage("Supabase is not configured."); return; }
@@ -45,7 +47,6 @@ export default function JoinOrganisationPage() {
     return () => { active = false; };
   }, [router]);
 
-  const token = typeof window === "undefined" ? "" : new URLSearchParams(window.location.search).get("token") || "";
   return (
     <main className="auth-wrap">
       <section className="auth-card">
