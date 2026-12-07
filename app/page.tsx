@@ -1,3 +1,40 @@
-import Link from "next/link";import {Heading} from "@/components/heading";
-const stats=[["People trained","1,248","Sample figure"],["Training completion","86.4%","Sample figure"],["Simulation click rate","8.2%","Sample figure"],["Reports submitted","312","Sample figure"]];
-export default function Home(){return <><Heading tag="SECURITY AWARENESS WORKSPACE" title="Good morning, Admin" desc="A connected workspace for awareness training, safe simulations and browser guidance."/><div className="notice">Demo workspace: all dashboard figures are sample data. No real campaign has been sent and no participants have been contacted.</div><div className="grid">{stats.map(s=><div className="card" key={s[0]}><div className="label">{s[0]}</div><div className="value">{s[1]}</div><div className="green">{s[2]}</div></div>)}</div><div className="cols"><section className="card"><h2>Three connected product areas</h2><p className="muted">Admin dashboard, learner portal and browser protection share one product foundation.</p><p><Link className="btn alt" href="/campaigns">Open campaigns</Link></p><p><Link className="btn alt" href="/learn">Open learning portal</Link></p><p><Link className="btn alt" href="/extension">Try link checker</Link></p></section><section className="card"><h2>Safety principles</h2><p className="muted">Written approval before simulations. No password collection. Respectful feedback. Minimum data collection. Clear reporting.</p></section></div></>}
+import Link from "next/link";
+import { Heading } from "@/components/heading";
+
+export default function Home() {
+  return (
+    <>
+      <Heading
+        tag="SECURITY AWARENESS PLATFORM"
+        title="Build a safer organisation"
+        desc="PhishShield helps teams practise recognising suspicious messages, learn from safe simulations and improve security reporting."
+      />
+      <div className="notice">
+        PhishShield is being configured. No simulation messages are sent from this starter workspace. Real campaigns will require explicit organisation approval, an authorised participant scope and a reviewed educational landing page.
+      </div>
+      <div className="cols">
+        <section className="card">
+          <div className="tag">GET STARTED</div>
+          <h2>Set up your organisation</h2>
+          <p className="muted">Create a workspace or join one using an invitation from your organisation. Employees acknowledge the awareness programme notice when they register.</p>
+          <div className="button-row">
+            <Link className="btn" href="/register">Create account</Link>
+            <Link className="btn alt" href="/login">Sign in</Link>
+          </div>
+          <p><Link href="/onboarding">Continue to organisation setup →</Link></p>
+        </section>
+        <section className="card">
+          <div className="tag">THE PHISHSHIELD WORKFLOW</div>
+          <h2>From practice to learning</h2>
+          <ol className="steps">
+            <li>Invite employees or let them register with an organisation invitation.</li>
+            <li>Explain the awareness programme and record acknowledgement.</li>
+            <li>Run approved simulations without collecting passwords or one-time codes.</li>
+            <li>Show a helpful lesson when a participant opens a simulation link.</li>
+            <li>Review privacy-conscious training trends and employee reports.</li>
+          </ol>
+        </section>
+      </div>
+    </>
+  );
+}
